@@ -226,20 +226,18 @@ def home():
     )
     editions = "".join(
         f'<div class="card edition"><span class="meta">{length}</span><h3>{name}</h3>'
-        f'<p class="price-launch">Launch price</p>'
-        f'<p class="price"><s class="was" aria-label="Regular price {regular}">{regular}</s> {price}</p>'
-        f'<p class="price-sub">Launch price through December 25; {regular} after</p><p>{desc}</p>'
+        f'<p class="price">{price}</p><p>{desc}</p>'
         + (f'<p class="note">{note}</p>' if note else "")
         + ('<div class="buy">' + "".join(
-            f'<a class="button{" ghost" if i else ""}" href="{url}">{label}: {lp}</a>'
-            for i, (label, url, lp, rp) in enumerate(C.BUY[name]))
+            f'<a class="button{" ghost" if i else ""}" href="{url}">{label}: {price_label}</a>'
+            for i, (label, url, price_label) in enumerate(C.BUY[name]))
         + f'</div><p class="buy-more"><a href="{C.COURSE_PAGE[name]}">More about this edition</a></p>' if C.ENROLLMENT_OPEN else "")
         + (f'<div class="buy"><a class="button ghost" href="{C.BOOK["amazon"]}" rel="noopener">Buy the paperback on Amazon</a></div>'
            if name == "The extended edition" else "")
         + "</div>"
-        for name, length, price, regular, desc, note in C.EDITIONS
+        for name, length, price, desc, note in C.EDITIONS
     )
-    enroll_lede = ("Enrollment is open, at $50 off every plan through December 25. A family license covers every student in one household. The course makes a fine Christmas gift."
+    enroll_lede = ("Enrollment is open. A family license covers every student in one household."
                    if C.ENROLLMENT_OPEN else f"Enrollment opens soon. Write to us at {C.SITE['email']} to hear first.")
     not_open_section = "" if C.ENROLLMENT_OPEN else f"""
 <section class="section tint" id="not-open">
@@ -679,7 +677,7 @@ def families():
         <p>Suited to an advanced student of about fifteen and older who reads well above grade level. The extended edition fills a school year at one chapter a week; the core course fits a semester.</p>
         <p>The free parent's guide covers pacing, adapting the writing exercises to a student's life, checking the writing, and recording the course on a transcript.</p>
         <p><a class="button ghost" href="/guides/sophandros-parents-guide.pdf">The parent's guide (PDF)</a></p>
-        <p class="note">Teaching more than one child? A family license covers every student in one household. Through December 25, the core course is $175 and the extended edition $325 (regularly $225 and $375).</p>
+        <p class="note">Teaching more than one child? A family license covers every student in one household: the core course for $225, the extended edition for $375.</p>
       </div>
       <div class="card">
         <span class="meta">Collegiate</span>

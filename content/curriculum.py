@@ -617,26 +617,26 @@ LATIN = [
 # Flip to True once both courses are set to Published on Payhip (Course > Publish).
 ENROLLMENT_OPEN = True
 
-# Payhip checkout links: (edition name) -> [(label, url, launch price, regular price)].
+# Payhip checkout links: (edition name) -> [(label, url, price)].
 BUY = {
     "The core course": [
-        ("One student", "https://payhip.com/order?link=gVYPN&pricing_plan=V6B734wVBr", "$99", "$149"),
-        ("Family license", "https://payhip.com/order?link=gVYPN&pricing_plan=PVBrn0A6B8", "$175", "$225"),
+        ("One student", "https://payhip.com/order?link=gVYPN&pricing_plan=V6B734wVBr", "$149"),
+        ("Family license", "https://payhip.com/order?link=gVYPN&pricing_plan=PVBrn0A6B8", "$225"),
     ],
     "The extended edition": [
-        ("One student", "https://payhip.com/order?link=rkJAO&pricing_plan=nKGvxVAxzb", "$199", "$249"),
-        ("Family license", "https://payhip.com/order?link=rkJAO&pricing_plan=0XB0R7w8WL", "$325", "$375"),
+        ("One student", "https://payhip.com/order?link=rkJAO&pricing_plan=nKGvxVAxzb", "$249"),
+        ("Family license", "https://payhip.com/order?link=rkJAO&pricing_plan=0XB0R7w8WL", "$375"),
     ],
 }
 COURSE_PAGE = {"The core course": "https://payhip.com/b/gVYPN", "The extended edition": "https://payhip.com/b/rkJAO"}
 
 # The two editions. The digital book comes with the extended edition; the paperback is on Amazon.
 EDITIONS = [
-    # (name, length, launch price, regular price after launch, description, note)
-    ("The core course", "12 weeks", "$99", "$149",
+    # (name, length, price, description, note)
+    ("The core course", "12 weeks", "$149",
      "The prologue, the six Greek layers, Rome's republic and its statesmen, natural rights, the founding, and the capstone, with a weekly self-check and a model answer for every writing exercise.",
      "Already in the core course? Write to us to move up to the extended edition."),
-    ("The extended edition", "26 weeks + book", "$199", "$249",
+    ("The extended edition", "26 weeks + book", "$249",
      "Everything in the core, plus tragedy, Virgil, the Roman empire, the Renaissance, and the new science, at a fuller pace, with a self-check and a model answer for every week. Includes the digital book: all 26 chapters with a timeline and a glossary of Greek and Latin.",
      'The paperback and Kindle editions are now available on <a href="/books/">Amazon</a>. The online lessons keep every picture in the chapters; the paperback runs about half the pictures, trimmed so they don\'t break up the flow of reading.'),
 ]
